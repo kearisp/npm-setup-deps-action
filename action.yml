@@ -6,20 +6,12 @@ inputs:
         required: true
         description: "Package name"
     tag:
-        required: true
-        description: "Tag"
+        required: false
+        description: "Prerelease dist-tag. If omitted, the highest dist-tag version that matches the dependency version is used"
     overrides:
         required: false
         description: "Space-separated list of packages that should override this dependency"
 
 runs:
-    using: 'composite'
-    steps:
-      - name: Setup dependency version
-        shell: bash
-        env:
-            PACKAGE_NAME: ${{ inputs.package }}
-            TAG: ${{ inputs.tag }}
-            OVERRIDES: ${{ inputs.overrides }}
-        run: |
-            bash ${{ github.action_path }}/bin/run.sh
+    using: "node24"
+    main: "index.js"
